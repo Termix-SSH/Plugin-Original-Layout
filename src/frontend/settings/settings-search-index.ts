@@ -512,6 +512,8 @@ export const SETTINGS_SEARCH_INDEX: Record<string, string[]> = {
     "newUi.sidebar.userProfile.closeToTray",
     "newUi.sidebar.userProfile.closeToTrayDesc",
     "newUi.sidebar.userProfile.closeToTraySaveFailed",
+    "newUi.sidebar.userProfile.hardwareAcceleration",
+    "newUi.sidebar.userProfile.hardwareAccelerationDesc",
     "newUi.sidebar.userProfile.sectionInterface",
   ],
   "keybindings": [
