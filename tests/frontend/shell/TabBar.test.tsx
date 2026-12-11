@@ -75,6 +75,7 @@ vi.mock("@termix-ssh/plugin-sdk/ui", async (importOriginal) => {
 });
 
 import { TabBar } from "../../../src/frontend/shell/TabBar";
+import { saveTabTitleWidth } from "../../../src/frontend/shell/tab-title-width";
 
 afterEach(cleanup);
 
@@ -184,15 +185,28 @@ describe("TabBar long tab titles", () => {
     expect(title.getAttribute("title")).toBe(longName);
   });
 
-  it("caps the tab width on mobile only", () => {
+  it("caps the tab on mobile and at the title width setting on desktop", () => {
+    localStorage.removeItem("tabTitleMaxWidth");
     const { getByText } = render(<TabBar {...props({ tabs: longTabs })} />);
     const tabRoot = getByText(longName).parentElement as HTMLElement;
     const classes = Array.from(tabRoot.classList);
 
-    expect(
-      classes.some((c) => c.startsWith("max-w-") && c !== "max-w-none"),
-    ).toBe(true);
-    expect(classes).toContain("md:max-w-none");
+    expect(classes).toContain("max-w-[min(16rem,100cqw)]");
+    expect(classes).toContain("md:max-w-(--tab-max)");
+    expect(tabRoot.style.getPropertyValue("--tab-max")).toBe("310px");
+  });
+
+  it("follows the tab title width setting", () => {
+    localStorage.removeItem("tabTitleMaxWidth");
+    const { getByText } = render(<TabBar {...props({ tabs: longTabs })} />);
+    const tabRoot = () => getByText(longName).parentElement as HTMLElement;
+
+    act(() => saveTabTitleWidth("small"));
+    expect(tabRoot().style.getPropertyValue("--tab-max")).toBe("230px");
+    act(() => saveTabTitleWidth("none"));
+    expect(tabRoot().style.getPropertyValue("--tab-max")).toBe("none");
+    expect(getByText(longName).classList.contains("truncate")).toBe(true);
+    localStorage.removeItem("tabTitleMaxWidth");
   });
 
   it("keeps the refresh and close buttons on a long connection tab", () => {
@@ -342,6 +356,15 @@ describe("TabBar edit host", () => {
     fireEvent.contextMenu(view.getByText("web-01"));
     return { ...view, onEditHost };
   }
+
+  it("dismisses the menu on a second right click without running the action", () => {
+    const { getByText, queryByText, onEditHost } = openMenu({ hosts: [host] });
+    expect(fireEvent.contextMenu(getByText("hosts.editHostAction"))).toBe(
+      false,
+    );
+    expect(queryByText("hosts.editHostAction")).toBeNull();
+    expect(onEditHost).not.toHaveBeenCalled();
+  });
 
   it("opens the saved host's editor from the tab menu", () => {
     const saved = { ...host, name: "web-01 (renamed)" };
