@@ -18,7 +18,7 @@
     "@tanstack/react-virtual": "3.14.32",
     "jpeg-js": "^0.4.4",
     "lucide-react": "^1.89.0",
-    "motion": "^14.13.0",
+    "motion": "^15.0.2",
     "pngjs": "^7.0.0"
   },
   "devDependencies": {
