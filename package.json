@@ -15,9 +15,9 @@
     "generate:themes": "node scripts/generate-themes.mjs"
   },
   "dependencies": {
-    "@tanstack/react-virtual": "3.14.31",
+    "@tanstack/react-virtual": "3.14.32",
     "jpeg-js": "^0.4.4",
-    "lucide-react": "^1.86.0",
+    "lucide-react": "^1.89.0",
     "motion": "^14.13.0",
     "pngjs": "^7.0.0"
   },
@@ -36,8 +36,8 @@
     "husky": "^9.1.7",
     "i18next": "^26.7.2",
     "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.3",
-    "prettier": "3.10.1",
+    "lint-staged": "^17.7.0",
+    "prettier": "3.10.2",
     "react-i18next": "^17.1.13",
     "sonner": "^2.0.8",
     "typescript": "~7.0.2",
